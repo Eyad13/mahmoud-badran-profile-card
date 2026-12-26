@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mahmoud Badran | Profile Card</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <main class="page">
+        <article class="profile-card" aria-label="Mahmoud Badran profile card">
+            <div class="cover" aria-hidden="true">
+                <span class="cover-shape shape-one"></span>
+                <span class="cover-shape shape-two"></span>
+                <span class="cover-shape shape-three"></span>
+            </div>
+
+            <div class="card-content">
+                <div class="avatar-area">
+                    <div class="avatar" id="avatar">
+                        <span id="initials">MB</span>
+                        <img id="profilePhoto" alt="Mahmoud Badran" hidden>
+                    </div>
+                    <button type="button" class="photo-button" id="photoButton" title="Change profile photo" aria-label="Choose profile photo">+</button>
+                    <input type="file" id="photoInput" accept="image/*" hidden>
+                </div>
+                <p class="photo-help" id="photoHelp">Choose a profile photo</p>
+
+                <h1>Mahmoud Badran</h1>
+                <p class="job-title">Frontend Developer</p>
+                <p class="location"><span class="pin" aria-hidden="true"></span> Cairo, Egypt</p>
+
+                <div class="skills-summary" aria-label="Web development skills">
+                    <div><strong>HTML</strong><span>Structure</span></div>
+                    <div><strong>CSS</strong><span>Design</span></div>
+                    <div><strong>JS</strong><span>Interaction</span></div>
+                </div>
+
+                <div class="actions">
+                    <button type="button" class="btn primary" id="viewProfile">View Profile</button>
+                    <button type="button" class="btn secondary" id="messageButton">Message</button>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <!-- The View Profile button opens this dialog. -->
+    <dialog class="modal" id="profileModal" aria-labelledby="profileTitle">
+        <div class="modal-header">
+            <h2 id="profileTitle">About Mahmoud</h2>
+            <button type="button" class="close-btn" data-close aria-label="Close profile">&times;</button>
+        </div>
+        <p class="modal-description">Mahmoud Badran is a frontend developer based in Cairo, Egypt. His web development focus is building responsive, interactive interfaces using HTML, CSS and JavaScript.</p>
+        <h3>Skills</h3>
+        <div class="skill-tags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Responsive Design</span></div>
+        <h3>Location</h3>
+        <p>Cairo, Egypt</p>
+        <button type="button" class="btn primary full-width" id="profileMessage">Send a Message</button>
+    </dialog>
+
+    <!-- The Message button opens a working local message form. -->
+    <dialog class="modal" id="messageModal" aria-labelledby="messageTitle">
+        <div class="modal-header">
+            <h2 id="messageTitle">Message Mahmoud</h2>
+            <button type="button" class="close-btn" data-close aria-label="Close message form">&times;</button>
+        </div>
+        <form id="messageForm">
+            <label for="senderName">Your name</label>
+            <input type="text" id="senderName" name="senderName" placeholder="Enter your name" maxlength="80" required>
+            <label for="messageText">Your message</label>
+            <textarea id="messageText" name="messageText" rows="4" placeholder="Write your message here..." maxlength="1000" required></textarea>
+            <button type="submit" class="btn primary full-width">Send Message</button>
+            <p class="status" id="messageStatus" role="status" aria-live="polite"></p>
+        </form>
+        <p class="demo-note">This assignment saves messages locally in your browser. It does not send them to an online server.</p>
+        <section class="message-history" id="messageHistory" hidden>
+            <h3>Saved messages</h3>
+            <ul id="messageList"></ul>
+        </section>
+    </dialog>
+</body>
+</html>
+
